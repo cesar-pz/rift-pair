@@ -4,7 +4,7 @@ Two robots, linked portals, one way up.
 
 Rift Pair is a small co-op portal puzzle platformer in pixel art. Two robots climb out of an underground test facility, one floor per chamber, by firing portals that keep their momentum. Each chapter unlocks more portals. Play with a friend on one keyboard, with gamepads, or solo by switching between the robots.
 
-**Play it:** https://cesar-pz.github.io/rift-pair/
+**Play it:** https://hapaz.net/rift-pair/
 
 ![Blue and Orange in the first chamber, with a portal on each side of the room](docs/screenshot.png)
 
@@ -30,7 +30,7 @@ Esc pauses, Backspace restarts. In 1-player mode, Tab switches robots. Gamepads:
 
 ## Sharing chambers
 
-Open the [level editor](https://cesar-pz.github.io/rift-pair/#edit), paint a chamber, use **Test play** to check it can be solved, then **Copy play link**. Links look like `…/rift-pair/#play=z…`: the level is JSON, deflate-compressed and base64url-encoded into the hash (about 250 characters for a full room). `#edit=…` opens the same chamber in the editor.
+Open the [level editor](https://hapaz.net/rift-pair/#edit), paint a chamber, use **Test play** to check it can be solved, then **Copy play link**. Links look like `…/rift-pair/#play=z…`: the level is JSON, deflate-compressed and base64url-encoded into the hash (about 250 characters for a full room). `#edit=…` opens the same chamber in the editor.
 
 ## Running it locally
 
