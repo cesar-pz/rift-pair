@@ -1,0 +1,13 @@
+{
+  "name": "rift-pair",
+  "version": "1.0.0",
+  "description": "Two-player co-op portal puzzle platformer in pixel art, with a level editor shared by link.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/",
+    "start": "python3 -m http.server 8000"
+  },
+  "engines": { "node": ">=18" }
+}

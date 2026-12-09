@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rift Pair</title>
+<meta name="claude:search" content="Rift Pair is an open-source two-player co-op portal puzzle platformer in pixel art. Two small robots climb out of an underground test facility by firing linked portals that keep their momentum, with more portals unlocking each chapter. Includes a 1-player mode and a level editor whose chambers are shared as plain links.">
+<meta name="description" content="Two robots, linked portals, one way up. An open-source co-op portal puzzle platformer with a level editor you share by link.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%230d0b14'/%3E%3Crect x='2' y='3' width='4' height='10' fill='%233cb8ff'/%3E%3Crect x='3' y='5' width='2' height='6' fill='%230d0b14'/%3E%3Crect x='10' y='3' width='4' height='10' fill='%23ff9a2e'/%3E%3Crect x='11' y='5' width='2' height='6' fill='%230d0b14'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#" aria-label="Rift Pair, title screen"><span class="b">Rift</span> <span class="o">Pair</span></a>
+  <nav aria-label="Site">
+    <a href="#">Play</a>
+    <a href="#edit">Level editor</a>
+    <a href="https://github.com/cesar-pz/rift-pair" rel="noopener">Source</a>
+  </nav>
+</header>
+
+<main class="shell">
+  <div class="cab">
+    <div class="bar">
+      <div class="chip p0" id="hud0"></div>
+      <div class="where"><span id="floor"></span><strong id="lvlName">Rift Pair</strong><span id="lvlMode"></span></div>
+      <div class="chip p1" id="hud1"></div>
+      <button class="btn icon" id="mute" aria-pressed="false" title="Sound">Sound on</button>
+    </div>
+
+    <div class="view" id="view">
+      <canvas id="c" width="480" height="272" aria-label="Game screen"></canvas>
+
+      <div class="ov" id="titleOv">
+        <h1 class="mark"><span class="b">Rift</span> <span class="o">Pair</span></h1>
+        <p class="tag">Two robots. Linked portals. Four hundred metres of facility between you and the sky.</p>
+        <div class="row">
+          <button class="btn primary" id="startBtn">Start</button>
+          <button class="btn" data-go="chambers">Chambers</button>
+          <button class="btn" data-go="editor">Level editor</button>
+        </div>
+        <div class="seg" role="group" aria-label="Players"><button class="btn" data-players="1">1 player</button><button class="btn" data-players="2">2 players</button></div>
+        <p class="small" id="touchNote">Keyboard, mouse or gamepads. Esc pauses.</p>
+      </div>
+
+      <div class="ov" id="pauseOv" hidden>
+        <h2 id="pauseTitle">Paused</h2>
+        <div class="row" id="pauseBtns">
+          <button class="btn primary" data-go="resume">Resume</button>
+          <button class="btn" data-go="restart">Restart</button>
+          <button class="btn" data-go="title">Title screen</button>
+        </div>
+        <div class="seg" role="group" aria-label="Players"><button class="btn" data-players="1">1 player</button><button class="btn" data-players="2">2 players</button></div>
+        <div class="levels" id="levels"></div>
+      </div>
+
+      <div class="ov" id="doneOv" hidden>
+        <h2 id="doneTitle">Chamber complete</h2>
+        <p class="tag" id="doneText"></p>
+        <div class="row" id="doneBtns"></div>
+      </div>
+    </div>
+
+    <div class="info">
+      <p id="status" aria-live="polite"></p>
+      <p id="unlock"></p>
+      <p id="note" hidden><b>Scratched on the wall</b><span id="noteText"></span></p>
+      <p id="hintRow"><b>Hint</b><span id="hint">Pick Start to begin at the bottom.</span></p>
+    </div>
+  </div>
+
+  <section class="editor" id="editor" hidden aria-label="Level editor">
+    <div class="tools">
+      <h2>Tiles</h2>
+      <div class="palette" id="palette" role="radiogroup" aria-label="Tile to paint"></div>
+      <p class="small">Left click or drag paints. Right click erases. Ctrl+Z undoes.</p>
+    </div>
+    <div class="props">
+      <h2>Chamber</h2>
+      <label>Name <input id="edName" maxlength="40" autocomplete="off"></label>
+      <label>Hint for players <input id="edHint" maxlength="200" autocomplete="off"></label>
+      <div class="two">
+        <label>Portals <select id="edMode"><option value="half">Shared link (1 each)</option><option value="pair">Own pair (2 each)</option><option value="chain">Relay (3 each)</option></select></label>
+        <label>Backdrop <select id="edTheme"><option value="deep">Deep sublevel</option><option value="mid">Freight</option><option value="high">Ventilation</option><option value="surface">Surface</option></select></label>
+      </div>
+      <label>Start from <select id="edTemplate"></select></label>
+      <ul class="warn" id="edWarn"></ul>
+      <div class="row">
+        <button class="btn primary" id="edTest">Test play</button>
+        <button class="btn" id="edCopyPlay">Copy play link</button>
+        <button class="btn" id="edCopyEdit">Copy edit link</button>
+      </div>
+      <label>Share link <input id="edLink" readonly></label>
+    </div>
+  </section>
+
+  <section class="help" aria-label="Controls">
+    <div class="card c0"><h3>Blue</h3><ul>
+      <li><kbd>A</kbd> <kbd>D</kbd> move, <kbd>W</kbd> jump</li>
+      <li><kbd>Q</kbd> <kbd>E</kbd> aim, <kbd>F</kbd> fire</li>
+      <li><kbd>R</kbd> switch portal (hold: clear yours)</li>
+      <li><kbd>S</kbd> pick up or drop a weight</li>
+      <li>Mouse aims; left click fires, right click switches</li></ul></div>
+    <div class="card c1"><h3>Orange</h3><ul>
+      <li><kbd>←</kbd> <kbd>→</kbd> move, <kbd>↑</kbd> jump</li>
+      <li><kbd>,</kbd> <kbd>.</kbd> aim, <kbd>/</kbd> fire</li>
+      <li><kbd>M</kbd> switch portal (hold: clear yours)</li>
+      <li><kbd>↓</kbd> pick up or drop a weight</li></ul></div>
+    <div class="card c2"><h3>1 player</h3><ul>
+      <li><kbd>Tab</kbd> switches robot; either key set works</li>
+      <li>The idle robot waits where you left it</li>
+      <li>Both robots must reach the exit</li></ul></div>
+    <div class="card c3"><h3>Gamepads</h3><ul>
+      <li>Stick moves, A jumps, right stick aims</li>
+      <li>RT fires, LB switches (hold: clear), X grabs</li>
+      <li>B switches robot in 1-player; Start pauses</li>
+      <li><kbd>Esc</kbd> pause, <kbd>Backspace</kbd> restart</li></ul></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Rift Pair is free and open source under the MIT license. Make a chamber in the <a href="#edit">level editor</a> and share it as a link. <a href="https://github.com/cesar-pz/rift-pair" rel="noopener">Source code</a>.</p>
+</footer>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
